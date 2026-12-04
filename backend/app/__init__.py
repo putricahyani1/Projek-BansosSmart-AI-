@@ -1,0 +1,2 @@
+"""BansosSmart AI FastAPI Backend."""
+
