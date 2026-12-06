@@ -1,4 +1,5 @@
-"""Reliable backend server launcher for BansosSmart AI."""
+"""Reliable backend server launcher for BansosSmart AI (local & cloud)."""
+import os
 import sys
 from pathlib import Path
 
@@ -11,4 +12,6 @@ for p in (str(BACKEND_DIR), str(PROJECT_ROOT)):
         sys.path.insert(0, p)
 
 if __name__ == "__main__":
-    uvicorn.run("app.main:app", host="127.0.0.1", port=8000, reload=False)
+    host = os.environ.get("HOST", "127.0.0.1")
+    port = int(os.environ.get("PORT", "8000"))
+    uvicorn.run("app.main:app", host=host, port=port, reload=False)
